@@ -1,3 +1,5 @@
+import createNextIntlPlugin from 'next-intl/plugin';
+
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -5,4 +7,8 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin(
+  './src/shared/config/i18n/request.ts',
+);
+
+export default withNextIntl(nextConfig);
