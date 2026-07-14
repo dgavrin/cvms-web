@@ -1,8 +1,13 @@
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Montserrat } from 'next/font/google';
+
+import { cn } from '@shared/lib/utils';
 
 import type { Metadata } from 'next';
+
 // eslint-disable-next-line import/no-unassigned-import
 import '@shared/styles/globals.css';
+
+const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-sans' });
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -27,7 +32,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={cn(
+        'h-full',
+        'antialiased',
+        geistSans.variable,
+        geistMono.variable,
+        'font-sans',
+        montserrat.variable,
+      )}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
