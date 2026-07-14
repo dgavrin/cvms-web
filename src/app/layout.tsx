@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Montserrat } from 'next/font/google';
+import { Geist_Mono, Montserrat } from 'next/font/google';
 
 import { cn } from '@shared/lib/utils';
 
@@ -8,12 +8,6 @@ import type { Metadata } from 'next';
 import '@shared/styles/globals.css';
 
 const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-sans' });
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
   subsets: ['latin'],
@@ -35,7 +29,6 @@ export default function RootLayout({
       className={cn(
         'h-full',
         'antialiased',
-        geistSans.variable,
         geistMono.variable,
         'font-sans',
         montserrat.variable,
