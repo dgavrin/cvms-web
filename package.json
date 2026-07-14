@@ -14,8 +14,11 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,yaml,yml}": [
+    "*.{js,jsx,ts,tsx}": [
       "eslint --max-warnings 0",
+      "prettier --check"
+    ],
+    "*.{yaml,yml}": [
       "prettier --check"
     ]
   },
