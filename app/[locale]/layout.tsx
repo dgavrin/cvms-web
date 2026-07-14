@@ -1,8 +1,9 @@
 import { Geist_Mono, Montserrat } from 'next/font/google';
 import { notFound } from 'next/navigation';
-import { NextIntlClientProvider, hasLocale } from 'next-intl';
+import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import { ClientProvider } from '@app/providers';
 import { routing } from '@shared/config/i18n';
 import { cn } from '@shared/lib/utils';
 
@@ -43,9 +44,10 @@ export default async function RootLayout({
         'font-sans',
         montserrat.variable,
       )}
+      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <ClientProvider locale={locale}>{children}</ClientProvider>
       </body>
     </html>
   );
