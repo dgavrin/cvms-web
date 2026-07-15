@@ -1,5 +1,6 @@
 import { Locale, NextIntlClientProvider } from 'next-intl';
 
+import { StoreProvider } from './StoreProvider';
 import { ThemeProvider } from './ThemeProvider';
 
 interface ClientProviderProps {
@@ -9,10 +10,12 @@ interface ClientProviderProps {
 
 export function ClientProvider({ children, locale }: ClientProviderProps) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <NextIntlClientProvider locale={locale}>
-        {children}
-      </NextIntlClientProvider>
-    </ThemeProvider>
+    <StoreProvider>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <NextIntlClientProvider locale={locale}>
+          {children}
+        </NextIntlClientProvider>
+      </ThemeProvider>
+    </StoreProvider>
   );
 }
