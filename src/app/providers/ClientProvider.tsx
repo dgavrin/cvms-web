@@ -1,5 +1,7 @@
 import { Locale, NextIntlClientProvider } from 'next-intl';
 
+import { Toaster } from '@shared/ui/shadcn/sonner';
+
 import { StoreProvider } from './StoreProvider';
 import { ThemeProvider } from './ThemeProvider';
 
@@ -15,6 +17,7 @@ export function ClientProvider({ children, locale }: ClientProviderProps) {
         <NextIntlClientProvider locale={locale}>
           {children}
         </NextIntlClientProvider>
+        <Toaster position="bottom-right" richColors closeButton />
       </ThemeProvider>
     </StoreProvider>
   );

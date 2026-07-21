@@ -32,6 +32,11 @@
       "unavailableTitle": "Unable to verify your session",
       "unavailableDescription": "The server could not verify your session. Please try again.",
       "retry": "Try again"
+    },
+    "callback": {
+      "checking": "Completing sign in…",
+      "success": "You have signed in successfully.",
+      "failure": "Sign in completed, but the session could not be verified."
     }
   }
 }
