@@ -6,10 +6,20 @@ const BASE_URL = '/auth';
 export const authApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getMe: build.query<User, void>({
-      query: () => `${BASE_URL}/me`,
+      query: () => ({
+        url: `${BASE_URL}/me`,
+        method: 'GET',
+      }),
       providesTags: ['User'],
+    }),
+    logout: build.mutation<void, void>({
+      query: () => ({
+        url: `${BASE_URL}/logout`,
+        method: 'POST',
+      }),
+      invalidatesTags: ['User'],
     }),
   }),
 });
 
-export const { useGetMeQuery, useLazyGetMeQuery } = authApi;
+export const { useGetMeQuery, useLazyGetMeQuery, useLogoutMutation } = authApi;

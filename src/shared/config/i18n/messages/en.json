@@ -19,5 +19,8 @@
     "title": "Login to your account",
     "description": "Continue with a social account to manage your profile and CVs.",
     "loginWith": "Continue with {provider}"
+  },
+  "auth": {
+    "logout": "Logout"
   }
 }

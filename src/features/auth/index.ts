@@ -1,2 +1,7 @@
 export { OAuthProvider } from './ui/OAuthProvider';
-export { useGetMeQuery, useLazyGetMeQuery } from './api/authApi';
+export { LogoutButton } from './ui/LogoutButton';
+export {
+  useGetMeQuery,
+  useLazyGetMeQuery,
+  useLogoutMutation,
+} from './api/authApi';
