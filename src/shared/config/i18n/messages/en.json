@@ -14,5 +14,33 @@
     "healthy": "Application is healthy",
     "unhealthy": "Application is unavailable",
     "refresh": "Refresh"
+  },
+  "loginPage": {
+    "title": "Login to your account",
+    "description": "Continue with a social account to manage your profile and CVs.",
+    "loginWith": "Continue with {provider}"
+  },
+  "profilePage": {
+    "title": "Profile",
+    "description": "Profile management will be available here."
+  },
+  "auth": {
+    "logout": "Logout",
+    "authGuard": {
+      "checking": "Checking your session…",
+      "redirecting": "Redirecting to sign in…",
+      "unavailableTitle": "Unable to verify your session",
+      "unavailableDescription": "The server could not verify your session. Please try again.",
+      "retry": "Try again"
+    },
+    "guestGuard": {
+      "checking": "Checking your session…",
+      "redirecting": "Redirecting to the home page…"
+    },
+    "callback": {
+      "checking": "Completing sign in…",
+      "success": "You have signed in successfully.",
+      "failure": "Sign in completed, but the session could not be verified."
+    }
   }
 }
