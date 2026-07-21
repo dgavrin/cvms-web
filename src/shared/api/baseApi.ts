@@ -14,15 +14,7 @@ export type HealthResponse = {
 
 const baseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_API_URL,
-  prepareHeaders: (headers) => {
-    // TODO: Implement access token retrieval
-    const accessToken = '';
-    if (accessToken) {
-      headers.set('Authorization', `Bearer ${accessToken}`);
-    }
-
-    return headers;
-  },
+  credentials: 'include',
 });
 
 export const baseApi = createApi({
