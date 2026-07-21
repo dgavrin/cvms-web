@@ -5,5 +5,14 @@
       "title": "CVMS",
       "description": "CVMS is a platform for managing your CVs and job applications."
     }
+  },
+  "healthPage": {
+    "title": "API Health",
+    "loading": "Checking backend…",
+    "unreachable": "Backend is unreachable",
+    "database": "Database: {status}",
+    "healthy": "Application is healthy",
+    "unhealthy": "Application is unavailable",
+    "refresh": "Refresh"
   }
 }
