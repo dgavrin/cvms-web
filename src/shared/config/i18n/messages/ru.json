@@ -5,5 +5,14 @@
       "title": "CVMS",
       "description": "CVMS - это платформа для управления вашими CV и вакансиями."
     }
+  },
+  "healthPage": {
+    "title": "Состояние API",
+    "loading": "Проверяем backend…",
+    "unreachable": "Backend недоступен",
+    "database": "База данных: {status}",
+    "healthy": "Приложение работает",
+    "unhealthy": "Приложение недоступно",
+    "refresh": "Обновить"
   }
 }
