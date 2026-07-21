@@ -1,6 +1,4 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
 import { OAuthProvider as OAuthProviderType } from '@entities/OAuthProvider';
 import { cn } from '@shared/lib/utils';
@@ -10,8 +8,8 @@ interface OAuthProviderProps {
   provider: OAuthProviderType;
 }
 
-export function OAuthProvider({ provider }: OAuthProviderProps) {
-  const t = useTranslations('loginPage');
+export async function OAuthProvider({ provider }: OAuthProviderProps) {
+  const t = await getTranslations('loginPage');
 
   return (
     <a

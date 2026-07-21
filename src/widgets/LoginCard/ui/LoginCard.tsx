@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
 import { OAuthProvider } from '@features/auth';
 import {
@@ -9,8 +9,8 @@ import {
   CardTitle,
 } from '@shared/ui/shadcn/card';
 
-export function LoginCard() {
-  const t = useTranslations('loginPage');
+export async function LoginCard() {
+  const t = await getTranslations('loginPage');
 
   return (
     <Card className="w-full max-w-md border-border/60 shadow-sm">
