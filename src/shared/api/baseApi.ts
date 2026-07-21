@@ -24,7 +24,7 @@ export const baseApi = createApi({
     return result;
   },
   endpoints: () => ({}),
-  tagTypes: [],
+  tagTypes: ['User'],
 });
 
 export const healthApi = baseApi.injectEndpoints({
