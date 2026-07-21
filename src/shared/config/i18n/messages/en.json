@@ -20,7 +20,18 @@
     "description": "Continue with a social account to manage your profile and CVs.",
     "loginWith": "Continue with {provider}"
   },
+  "profilePage": {
+    "title": "Profile",
+    "description": "Profile management will be available here."
+  },
   "auth": {
-    "logout": "Logout"
+    "logout": "Logout",
+    "authGuard": {
+      "checking": "Checking your session…",
+      "redirecting": "Redirecting to sign in…",
+      "unavailableTitle": "Unable to verify your session",
+      "unavailableDescription": "The server could not verify your session. Please try again.",
+      "retry": "Try again"
+    }
   }
 }
