@@ -33,6 +33,10 @@
       "unavailableDescription": "The server could not verify your session. Please try again.",
       "retry": "Try again"
     },
+    "guestGuard": {
+      "checking": "Checking your session…",
+      "redirecting": "Redirecting to the home page…"
+    },
     "callback": {
       "checking": "Completing sign in…",
       "success": "You have signed in successfully.",
