@@ -17,8 +17,7 @@
   },
   "loginPage": {
     "title": "Login to your account",
-    "description": "Continue with a social account to manage your profile and CVs.",
-    "loginWith": "Continue with {provider}"
+    "description": "Continue with a social account to manage your profile and CVs."
   },
   "profilePage": {
     "title": "Profile",
@@ -37,10 +36,13 @@
       "checking": "Checking your session…",
       "redirecting": "Redirecting to the home page…"
     },
-    "callback": {
+    "oauth": {
+      "loginWith": "Continue with {provider}",
       "checking": "Completing sign in…",
       "success": "You have signed in successfully.",
-      "failure": "Sign in completed, but the session could not be verified."
+      "blocked": "Popup was blocked. Allow popups for this site and try again.",
+      "cancelled": "Sign in was cancelled.",
+      "timeout": "Sign in timed out. Please try again."
     }
   }
 }

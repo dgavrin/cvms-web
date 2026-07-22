@@ -5,8 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 
 import { useRouter } from '@shared/config/i18n';
-
-import { useGetMeQuery } from '../api/authApi';
+import { useAppSelector } from '@shared/store';
 
 interface GuestGuardProps {
   children: React.ReactNode;
@@ -15,22 +14,24 @@ interface GuestGuardProps {
 export function GuestGuard({ children }: GuestGuardProps) {
   const t = useTranslations('auth.guestGuard');
   const router = useRouter();
-  const { data, isLoading } = useGetMeQuery();
+  const status = useAppSelector((state) => state.auth.status);
 
   useEffect(() => {
-    if (data) {
+    if (status === 'authenticated') {
       router.replace('/');
     }
-  }, [data, router]);
+  }, [router, status]);
 
-  if (isLoading || data) {
+  if (status === 'initializing' || status === 'authenticated') {
     return (
       <div
         className="flex items-center gap-3 text-muted-foreground"
         role="status"
       >
         <Loader2Icon className="size-5 animate-spin" />
-        <span>{data ? t('redirecting') : t('checking')}</span>
+        <span>
+          {status === 'authenticated' ? t('redirecting') : t('checking')}
+        </span>
       </div>
     );
   }
