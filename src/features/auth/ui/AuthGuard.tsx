@@ -5,6 +5,14 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 
 import { useRouter } from '@shared/config/i18n';
+import {
+  applyTokenPair,
+  clearAuthTokens,
+  setAuthStatus,
+  useAppDispatch,
+  useAppSelector,
+} from '@shared/store';
+import { refreshSession } from '@shared/store/features/auth/refreshSession';
 import { Button } from '@shared/ui/shadcn/button';
 import {
   Card,
@@ -16,7 +24,6 @@ import {
 } from '@shared/ui/shadcn/card';
 
 import { useGetMeQuery } from '../api/authApi';
-import { isUnauthorized } from '../lib/isUnauthorized';
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -25,20 +32,49 @@ interface AuthGuardProps {
 export function AuthGuard({ children }: AuthGuardProps) {
   const t = useTranslations('auth.authGuard');
   const router = useRouter();
-  const { data, error, isLoading, isFetching, refetch } = useGetMeQuery();
-  const unauthorized = isUnauthorized(error);
+  const status = useAppSelector((state) => state.auth.status);
+  const dispatch = useAppDispatch();
+  const { data, error, isLoading, isFetching, refetch } = useGetMeQuery(
+    undefined,
+    { skip: status !== 'authenticated' },
+  );
+
+  const unauthorized =
+    typeof error === 'object' &&
+    error !== null &&
+    'status' in error &&
+    error.status === 401;
+  const shouldRedirect = unauthorized || status === 'anonymous';
+
+  const handleRetrySession = async () => {
+    if (status === 'unavailable') {
+      dispatch(setAuthStatus('initializing'));
+      const result = await refreshSession();
+      if (result.ok) {
+        applyTokenPair(dispatch, result.tokens);
+        return;
+      }
+      if (result.reason === 'unauthorized') {
+        clearAuthTokens(dispatch);
+        return;
+      }
+      dispatch(setAuthStatus('unavailable'));
+      return;
+    }
+    void refetch();
+  };
 
   useEffect(() => {
-    if (unauthorized) {
+    if (shouldRedirect) {
       router.replace('/login');
     }
-  }, [router, unauthorized]);
+  }, [router, shouldRedirect]);
 
-  if (data) {
+  if (status === 'authenticated' && data) {
     return children;
   }
 
-  if (isLoading || unauthorized) {
+  if (status === 'initializing' || isLoading || shouldRedirect) {
     return (
       <main
         className="flex min-h-svh items-center justify-center px-4"
@@ -46,7 +82,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       >
         <div className="flex items-center gap-3 text-muted-foreground">
           <Loader2Icon className="size-5 animate-spin" />
-          <p>{unauthorized ? t('redirecting') : t('checking')}</p>
+          <p>{shouldRedirect ? t('redirecting') : t('checking')}</p>
         </div>
       </main>
     );
@@ -65,7 +101,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
           <Button
             className="w-full sm:w-auto"
             disabled={isFetching}
-            onClick={() => void refetch()}
+            onClick={handleRetrySession}
           >
             {isFetching && <Loader2Icon className="animate-spin" />}
             {t('retry')}

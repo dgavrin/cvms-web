@@ -22,4 +22,4 @@ export const authApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetMeQuery, useLazyGetMeQuery, useLogoutMutation } = authApi;
+export const { useGetMeQuery, useLogoutMutation } = authApi;

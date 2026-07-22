@@ -7,6 +7,15 @@ import {
 } from '@reduxjs/toolkit/query/react';
 import { Mutex } from 'async-mutex';
 
+import {
+  applyTokenPair,
+  clearAuthTokens,
+  setAuthStatus,
+} from '@shared/store/features/auth/authSlice';
+import { refreshSession } from '@shared/store/features/auth/refreshSession';
+import { getRefreshToken } from '@shared/store/features/auth/refreshTokenStorage';
+import { RootState } from '@shared/store/store';
+
 export type HealthIndicatorStatus = 'up' | 'down';
 export type HealthIndicator = {
   status: HealthIndicatorStatus;
@@ -24,8 +33,23 @@ const mutex = new Mutex();
 
 const baseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_API_URL,
-  credentials: 'include',
+  prepareHeaders: (headers, { getState }) => {
+    const accessToken = (getState() as RootState).auth.accessToken;
+    if (accessToken) {
+      headers.set('Authorization', `Bearer ${accessToken}`);
+    }
+
+    return headers;
+  },
 });
+
+function getRequestUrl(args: string | FetchArgs): string {
+  return typeof args === 'string' ? args : args.url;
+}
+
+function isRefreshRequest(args: string | FetchArgs): boolean {
+  return getRequestUrl(args) === '/auth/refresh';
+}
 
 const baseQueryWithReauth: BaseQueryFn<
   string | FetchArgs,
@@ -34,29 +58,41 @@ const baseQueryWithReauth: BaseQueryFn<
 > = async (args, api, extra) => {
   await mutex.waitForUnlock();
   let result = await baseQuery(args, api, extra);
-  if (result?.error?.status === 401) {
-    if (!mutex.isLocked()) {
-      const release = await mutex.acquire();
-      try {
-        const refreshResult = await baseQuery(
-          {
-            url: '/auth/refresh',
-            method: 'POST',
-          },
-          api,
-          extra,
-        );
+  if (result.error?.status !== 401 || isRefreshRequest(args)) {
+    return result;
+  }
 
-        if (!refreshResult.error) {
-          result = await baseQuery(args, api, extra);
-        }
-      } finally {
-        release();
+  if (!mutex.isLocked()) {
+    const release = await mutex.acquire();
+    try {
+      const refreshToken = getRefreshToken();
+      if (!refreshToken) {
+        clearAuthTokens(api.dispatch);
+        return result;
       }
-    } else {
-      await mutex.waitForUnlock();
-      result = await baseQuery(args, api, extra);
+
+      const refreshResult = await refreshSession();
+
+      if (refreshResult.ok) {
+        applyTokenPair(api.dispatch, refreshResult.tokens);
+        result = await baseQuery(args, api, extra);
+      } else if (refreshResult.reason === 'unauthorized') {
+        clearAuthTokens(api.dispatch);
+      } else {
+        api.dispatch(setAuthStatus('unavailable'));
+        result = {
+          error: {
+            status: 'CUSTOM_ERROR',
+            error: 'AUTH_UNAVAILABLE',
+          },
+        };
+      }
+    } finally {
+      release();
     }
+  } else {
+    await mutex.waitForUnlock();
+    result = await baseQuery(args, api, extra);
   }
 
   return result;

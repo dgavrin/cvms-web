@@ -1,7 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Suspense } from 'react';
 
-import { AuthResultNotice } from '@features/auth';
 import { ThemeToggle } from '@shared/ui/ThemeToggle';
 
 import { SessionStatus } from './SessionStatus';
@@ -17,9 +15,6 @@ export async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      <Suspense fallback={null}>
-        <AuthResultNotice />
-      </Suspense>
       <h1>{t('title')}</h1>
       <SessionStatus />
       <ThemeToggle />

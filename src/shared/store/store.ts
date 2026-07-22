@@ -3,13 +3,48 @@ import { setupListeners } from '@reduxjs/toolkit/query/react';
 
 import { baseApi } from '@shared/api';
 
+import { authReducer } from './features/auth/authSlice';
+
+const REDACTED = '[REDACTED]';
+
 export const makeStore = () => {
   const store = configureStore({
     reducer: {
+      auth: authReducer,
       [baseApi.reducerPath]: baseApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware().concat(baseApi.middleware),
+    devTools: {
+      stateSanitizer: (state) => {
+        const s = state as {
+          auth?: { accessToken: string | null };
+        };
+
+        if (!s.auth?.accessToken) {
+          return state;
+        }
+
+        return {
+          ...state,
+          auth: {
+            ...s.auth,
+            accessToken: REDACTED,
+          },
+        };
+      },
+      actionSanitizer: <A extends { type?: string; payload?: unknown }>(
+        action: A,
+      ): A => {
+        if (action.type !== 'auth/setAccessToken') {
+          return action;
+        }
+        return {
+          ...action,
+          payload: REDACTED,
+        };
+      },
+    },
   });
 
   setupListeners(store.dispatch);

@@ -1,1 +1,1 @@
-export type { OAuthProvider } from './types';
+export type { OAuthProvider } from './model/types';
