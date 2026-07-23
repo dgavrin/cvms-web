@@ -27,7 +27,10 @@ export function HeaderNavigation() {
 
   return (
     <div className="flex min-w-0 items-center gap-2">
-      <nav aria-label={t('nav.main')} className="flex items-center gap-1">
+      <nav
+        aria-label={t('nav.main')}
+        className="hidden items-center gap-1 sm:flex"
+      >
         {items.map((item) => {
           const active = isActivePath(pathname, item.href);
           return (

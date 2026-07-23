@@ -50,7 +50,7 @@ export default async function RootLayout({
       <body className="flex min-h-full flex-col">
         <ClientProvider locale={locale}>
           <Header />
-          {children}
+          <div className="flex flex-1 flex-col">{children}</div>
         </ClientProvider>
       </body>
     </html>

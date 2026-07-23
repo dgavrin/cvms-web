@@ -11,7 +11,7 @@ export async function HealthPage({ params }: HealthPageProps) {
   setRequestLocale(locale);
 
   return (
-    <main className="flex min-h-svh items-center justify-center p-6">
+    <main className="flex flex-1 items-center justify-center p-6">
       <HealthStatus />
     </main>
   );

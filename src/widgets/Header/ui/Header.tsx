@@ -21,11 +21,13 @@ export async function Header() {
         >
           {t('brand')}
         </Link>
+        <div className="hidden min-w-0 sm:block">
+          <HeaderNavigation />
+        </div>
         <Suspense fallback={<Skeleton />}>
           <SearchBar />
         </Suspense>
-        <HeaderNavigation />
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <LocaleSwitch />
           <ThemeSwitch />
         </div>

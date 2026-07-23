@@ -17,7 +17,7 @@ export async function ProfilePage({ params }: ProfilePageProps) {
   const t = await getTranslations('profilePage');
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
       <Card className="w-full">
         <CardHeader>
           <CardTitle className="text-2xl sm:text-3xl">{t('title')}</CardTitle>
