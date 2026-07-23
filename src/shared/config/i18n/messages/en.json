@@ -44,5 +44,20 @@
       "cancelled": "Sign in was cancelled.",
       "timeout": "Sign in timed out. Please try again."
     }
+  },
+  "header": {
+    "brand": "CVMS",
+    "brandHome": "Go to home",
+    "theme": {
+      "toggle": "Toggle theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "locale": {
+      "label": "Language",
+      "en": "English",
+      "ru": "Russian"
+    }
   }
 }

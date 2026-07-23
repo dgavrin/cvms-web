@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ClientProvider } from '@app/providers';
 import { routing } from '@shared/config/i18n';
 import { cn } from '@shared/lib/utils';
+import { Header } from '@widgets/Header';
 
 import type { Metadata } from 'next';
 
@@ -47,7 +48,10 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <ClientProvider locale={locale}>{children}</ClientProvider>
+        <ClientProvider locale={locale}>
+          <Header />
+          {children}
+        </ClientProvider>
       </body>
     </html>
   );

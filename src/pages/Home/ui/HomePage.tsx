@@ -1,7 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { ThemeToggle } from '@shared/ui/ThemeToggle';
-
 import { SessionStatus } from './SessionStatus';
 
 interface HomePageProps {
@@ -17,7 +15,6 @@ export async function HomePage({ params }: HomePageProps) {
     <>
       <h1>{t('title')}</h1>
       <SessionStatus />
-      <ThemeToggle />
     </>
   );
 }

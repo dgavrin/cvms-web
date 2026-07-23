@@ -1,17 +1,19 @@
 'use client';
 
 import { Moon, Sun } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 
-import { Button } from './shadcn/button';
+import { Button } from '@shared/ui/shadcn/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from './shadcn/dropdown-menu';
+} from '@shared/ui/shadcn/dropdown-menu';
 
-export function ThemeToggle() {
+export function ThemeSwitch() {
+  const t = useTranslations('header.theme');
   const { setTheme } = useTheme();
 
   return (
@@ -27,13 +29,13 @@ export function ThemeToggle() {
       />
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setTheme('light')}>
-          Light
+          {t('light')}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme('dark')}>
-          Dark
+          {t('dark')}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme('system')}>
-          System
+          {t('system')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
