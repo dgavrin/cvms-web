@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { LocaleSwitch } from '@features/locale-switch';
+import { HeaderNavigation } from '@features/navigation';
 import { SearchBar } from '@features/SearchBar';
 import { ThemeSwitch } from '@features/theme-switch';
 import { Link } from '@shared/config/i18n';
@@ -23,6 +24,7 @@ export async function Header() {
         <Suspense fallback={<Skeleton />}>
           <SearchBar />
         </Suspense>
+        <HeaderNavigation />
         <div className="ml-auto flex items-center gap-2">
           <LocaleSwitch />
           <ThemeSwitch />

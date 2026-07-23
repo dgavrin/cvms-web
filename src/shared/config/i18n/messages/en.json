@@ -58,6 +58,16 @@
       "label": "Language",
       "en": "English",
       "ru": "Russian"
+    },
+    "nav": {
+      "main": "Main navigation",
+      "home": "Home",
+      "profile": "Profile",
+      "login": "Sign in"
+    },
+    "session": {
+      "loading": "Loading session…",
+      "account": "Signed in as {email}"
     }
   },
   "search": {
