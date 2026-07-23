@@ -1,8 +1,11 @@
 import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import { LocaleSwitch } from '@features/locale-switch';
+import { SearchBar } from '@features/SearchBar';
 import { ThemeSwitch } from '@features/theme-switch';
 import { Link } from '@shared/config/i18n';
+import { Skeleton } from '@shared/ui/shadcn/skeleton';
 
 export async function Header() {
   const t = await getTranslations('header');
@@ -17,6 +20,9 @@ export async function Header() {
         >
           {t('brand')}
         </Link>
+        <Suspense fallback={<Skeleton />}>
+          <SearchBar />
+        </Suspense>
         <div className="ml-auto flex items-center gap-2">
           <LocaleSwitch />
           <ThemeSwitch />

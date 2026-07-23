@@ -59,5 +59,16 @@
       "en": "English",
       "ru": "Russian"
     }
+  },
+  "search": {
+    "placeholder": "Search…",
+    "submit": "Search",
+    "label": "Full-text search"
+  },
+  "searchPage": {
+    "title": "Search",
+    "emptyQuery": "Enter a query in the header to search.",
+    "stub": "Search results for “{query}” will appear here later.",
+    "noResultsHint": "Full-text search is not connected yet."
   }
 }
