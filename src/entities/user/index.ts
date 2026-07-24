@@ -1,1 +1,11 @@
-export type { User, UserRole, UserStatus, UserTheme } from './model/types';
+export type {
+  User,
+  UserRole,
+  UserStatus,
+  UserTheme,
+  PaginatedUsers,
+  ListUsersParams,
+  UpdateUserStatusParams,
+  UpdateUserRoleParams,
+  DeleteUserParams,
+} from './model/types';

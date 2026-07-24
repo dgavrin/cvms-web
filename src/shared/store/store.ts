@@ -21,7 +21,7 @@ export const makeStore = () => {
           auth?: { accessToken: string | null };
         };
 
-        if (!s.auth?.accessToken) {
+        if (!s.auth?.accessToken || process.env.NODE_ENV === 'development') {
           return state;
         }
 
@@ -36,7 +36,10 @@ export const makeStore = () => {
       actionSanitizer: <A extends { type?: string; payload?: unknown }>(
         action: A,
       ): A => {
-        if (action.type !== 'auth/setAccessToken') {
+        if (
+          action.type !== 'auth/setAccessToken' ||
+          process.env.NODE_ENV === 'development'
+        ) {
           return action;
         }
         return {

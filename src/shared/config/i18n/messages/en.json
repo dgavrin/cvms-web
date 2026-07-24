@@ -43,6 +43,12 @@
       "blocked": "Popup was blocked. Allow popups for this site and try again.",
       "cancelled": "Sign in was cancelled.",
       "timeout": "Sign in timed out. Please try again."
+    },
+    "adminGuard": {
+      "checking": "Checking permissions…",
+      "forbiddenTitle": "Access denied",
+      "forbiddenDescription": "This page is available only to administrators.",
+      "goHome": "Go to home"
     }
   },
   "header": {
@@ -63,7 +69,8 @@
       "main": "Main navigation",
       "home": "Home",
       "profile": "Profile",
-      "login": "Sign in"
+      "login": "Sign in",
+      "users": "Users"
     },
     "session": {
       "loading": "Loading session…",
@@ -80,5 +87,47 @@
     "emptyQuery": "Enter a query in the header to search.",
     "stub": "Search results for “{query}” will appear here later.",
     "noResultsHint": "Full-text search is not connected yet."
+  },
+  "adminUsersPage": {
+    "title": "Users",
+    "description": "Manage user roles and access.",
+    "loading": "Loading users…",
+    "error": "Could not load users.",
+    "empty": "No users found.",
+    "loaded": "Showing {loaded} of {total}",
+    "loadMore": "Load more",
+    "loadingMore": "Loading more…",
+    "columns": {
+      "email": "Email",
+      "role": "Role",
+      "status": "Status"
+    },
+    "roles": {
+      "CANDIDATE": "Candidate",
+      "RECRUITER": "Recruiter",
+      "ADMIN": "Administrator"
+    },
+    "statuses": {
+      "ACTIVE": "Active",
+      "BLOCKED": "Blocked"
+    },
+    "selected": "{count} selected",
+    "selectAll": "Select all loaded users",
+    "selectRow": "Select {email}",
+    "toolbar": {
+      "label": "User actions",
+      "placeholder": "Select users to enable actions",
+      "block": "Block",
+      "unblock": "Unblock",
+      "delete": "Delete",
+      "changeRole": "Change role",
+      "confirmDelete": "Delete {count} user(s)? This cannot be undone.",
+      "successStatus": "User status updated.",
+      "successRole": "User role updated.",
+      "successDelete": "User deleted.",
+      "partialError": "Some actions failed. Refresh and try again.",
+      "error": "Action failed.",
+      "cannotModifySelf": "You cannot block or delete your own account."
+    }
   }
 }
