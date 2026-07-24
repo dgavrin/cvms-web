@@ -4,3 +4,4 @@ export type {
   HealthIndicatorStatus,
 } from './baseApi';
 export { baseApi, useGetHealthQuery } from './baseApi';
+export type { PaginatedResponse } from './types';
