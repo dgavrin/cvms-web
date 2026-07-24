@@ -13,6 +13,8 @@ import {
 
 import { useAdminUsersToolbar } from '../lib/useAdminUsersToolbar';
 
+import { DeleteAlertDialog } from './DeleteAlertDialog';
+
 interface AdminUsersToolbarProps {
   selectedUsers: User[];
   onActionDone: () => void;
@@ -89,15 +91,12 @@ export function AdminUsersToolbar({
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
-      <Button
-        type="button"
-        size="sm"
-        variant="destructive"
-        disabled={count === 0 || busy || includesSelf}
-        onClick={() => void handleDelete()}
-      >
-        {t('toolbar.delete')}
-      </Button>
+      <DeleteAlertDialog
+        count={count}
+        disabled={count === 0 || includesSelf}
+        busy={busy}
+        onConfirm={handleDelete}
+      />
     </div>
   );
 }

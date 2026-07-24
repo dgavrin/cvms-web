@@ -127,7 +127,10 @@
       "successDelete": "User deleted.",
       "partialError": "Some actions failed. Refresh and try again.",
       "error": "Action failed.",
-      "cannotModifySelf": "You cannot block or delete your own account."
+      "cannotModifySelf": "You cannot block or delete your own account.",
+      "confirmDeleteTitle": "Delete users?",
+      "cancel": "Cancel",
+      "confirmDeleteAction": "Delete"
     }
   }
 }
