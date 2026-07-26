@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { Controller, useFieldArray, useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
 import {
@@ -25,19 +25,15 @@ import {
   DialogTitle,
 } from '@shared/ui/shadcn/dialog';
 import { Input } from '@shared/ui/shadcn/input';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@shared/ui/shadcn/select';
 
 import {
   EditAttributeFormValues,
   editAttributeSchema,
 } from '../lib/editAttributeSchema';
+
+import { AttributeOptionsFields } from './AttributeOptionsFields';
+import { CategorySelectField } from './CategorySelectField';
+import { FieldError } from './FieldError';
 
 interface EditAttributeDialogProps {
   attributeId: string | null;
@@ -45,8 +41,6 @@ interface EditAttributeDialogProps {
   onOpenChange: (open: boolean) => void;
   categories: AttributeCategory[];
 }
-
-const EMPTY_OPTION = { label: '', value: '' };
 
 export function EditAttributeDialog({
   attributeId,
@@ -96,11 +90,6 @@ export function EditAttributeDialog({
     name: 'options',
   });
 
-  const categoryItems = categories.map((category) => ({
-    value: category.id,
-    label: category.name,
-  }));
-
   const onSubmit = async (data: EditAttributeFormValues) => {
     if (!attributeId || !attribute) return;
 
@@ -112,9 +101,9 @@ export function EditAttributeDialog({
         categoryId: data.categoryId,
         ...(attribute.type === 'SELECT'
           ? {
-              options: data.options.map((o) => ({
-                label: o.label.trim(),
-                value: o.value.trim(),
+              options: data.options.map((option) => ({
+                label: option.label.trim(),
+                value: option.value.trim(),
               })),
             }
           : {}),
@@ -208,94 +197,25 @@ export function EditAttributeDialog({
                 {t('form.name')}
               </label>
               <Input id="edit-attribute-name" {...register('name')} />
-              {errors.name ? (
-                <p className="text-sm text-destructive">
-                  {errors.name.message}
-                </p>
-              ) : null}
+              <FieldError message={errors.name?.message} />
             </div>
-            <div className="flex w-full flex-col gap-0.5 space-y-1.5">
-              <label
-                htmlFor="edit-attribute-category"
-                className="text-sm font-medium"
-              >
-                {t('form.category')}
-              </label>
-              <Controller
-                name="categoryId"
-                control={control}
-                render={({ field }) => (
-                  <Select
-                    items={categoryItems}
-                    value={field.value}
-                    onValueChange={field.onChange}
-                  >
-                    <SelectTrigger
-                      id="edit-attribute-category"
-                      className="w-full"
-                    >
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {categoryItems.map((item) => (
-                          <SelectItem key={item.value} value={item.value}>
-                            {item.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                )}
-              />
-              {errors.categoryId ? (
-                <p className="text-sm text-destructive">
-                  {errors.categoryId.message}
-                </p>
-              ) : null}
-            </div>
+            <CategorySelectField
+              id="edit-attribute-category"
+              control={control}
+              name="categoryId"
+              categories={categories}
+              errorMessage={errors.categoryId?.message}
+            />
             {attribute.type === 'SELECT' ? (
-              <div className="space-y-2">
-                <p className="text-sm font-medium">{t('form.options')}</p>
-                {errors.options?.message || errors.options?.root?.message ? (
-                  <p className="text-sm text-destructive">
-                    {errors.options.message ?? errors.options.root?.message}
-                  </p>
-                ) : null}
-                {fields.map((field, index) => (
-                  <div
-                    key={field.id}
-                    className="flex flex-col items-center gap-2 sm:flex-row"
-                  >
-                    <Input
-                      placeholder={t('form.optionLabel')}
-                      {...register(`options.${index}.label`)}
-                    />
-                    <Input
-                      placeholder={t('form.optionValue')}
-                      {...register(`options.${index}.value`)}
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      disabled={fields.length <= 2}
-                      onClick={() => remove(index)}
-                    >
-                      {t('form.removeOption')}
-                    </Button>
-                  </div>
-                ))}
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={fields.length >= 50}
-                  onClick={() => append(EMPTY_OPTION)}
-                >
-                  {t('form.addOption')}
-                </Button>
-              </div>
+              <AttributeOptionsFields
+                fields={fields}
+                register={register}
+                append={append}
+                remove={remove}
+                errorMessage={
+                  errors.options?.message ?? errors.options?.root?.message
+                }
+              />
             ) : null}
             <input
               type="hidden"

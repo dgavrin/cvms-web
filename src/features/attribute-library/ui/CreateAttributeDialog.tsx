@@ -31,18 +31,21 @@ import {
   SelectValue,
 } from '@shared/ui/shadcn/select';
 
+import { EMPTY_OPTION } from '../lib/constants';
 import {
   CreateAttributeFormValues,
   createAttributeSchema,
 } from '../lib/createAttributeSchema';
+
+import { AttributeOptionsFields } from './AttributeOptionsFields';
+import { CategorySelectField } from './CategorySelectField';
+import { FieldError } from './FieldError';
 
 interface CreateAttributeDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   categories: AttributeCategory[];
 }
-
-const EMPTY_OPTION = { label: '', value: '' };
 
 export function CreateAttributeDialog({
   open,
@@ -78,31 +81,24 @@ export function CreateAttributeDialog({
     name: 'options',
   });
 
-  const categoryItems = categories.map((category) => ({
-    value: category.id,
-    label: category.name,
-  }));
-
   const typeItems = ATTRIBUTE_TYPES.map((attributeType) => ({
     value: attributeType,
     label: t(`types.${attributeType}`),
   }));
 
   const onSubmit = async (data: CreateAttributeFormValues) => {
-    const options =
-      data.type === 'SELECT'
-        ? data.options.map((option) => ({
-            label: option.label.trim(),
-            value: option.value.trim(),
-          }))
-        : undefined;
-
     try {
       await createAttribute({
         name: data.name.trim(),
         type: data.type,
         categoryId: data.categoryId,
-        options,
+        options:
+          data.type === 'SELECT'
+            ? data.options.map((option) => ({
+                label: option.label.trim(),
+                value: option.value.trim(),
+              }))
+            : undefined,
       }).unwrap();
       toast.success(t('form.successCreate'));
       onOpenChange(false);
@@ -148,9 +144,7 @@ export function CreateAttributeDialog({
               autoComplete="off"
               {...register('name')}
             />
-            {errors.name ? (
-              <p className="text-sm text-destructive">{errors.name.message}</p>
-            ) : null}
+            <FieldError message={errors.name?.message} />
           </div>
           <div className="flex w-full flex-col gap-0.5 space-y-1.5">
             <label htmlFor="attribute-type" className="text-sm font-medium">
@@ -181,87 +175,24 @@ export function CreateAttributeDialog({
               )}
             />
           </div>
-          <div className="flex w-full flex-col gap-0.5 space-y-1.5">
-            <label
-              htmlFor="attribute-form-category"
-              className="text-sm font-medium"
-            >
-              {t('form.category')}
-            </label>
-            <Controller
-              name="categoryId"
-              control={control}
-              render={({ field }) => (
-                <Select
-                  items={categoryItems}
-                  value={field.value}
-                  onValueChange={field.onChange}
-                >
-                  <SelectTrigger
-                    id="attribute-form-category"
-                    className="w-full"
-                  >
-                    <SelectValue placeholder={t('form.categoryPlaceholder')} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {categoryItems.map((item) => (
-                        <SelectItem key={item.value} value={item.value}>
-                          {item.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              )}
-            />
-            {errors.categoryId ? (
-              <p className="text-sm text-destructive">
-                {errors.categoryId.message}
-              </p>
-            ) : null}
-          </div>
+          <CategorySelectField
+            id="attribute-form-category"
+            control={control}
+            name="categoryId"
+            categories={categories}
+            errorMessage={errors.categoryId?.message}
+          />
+
           {type === 'SELECT' ? (
-            <div className="space-y-2">
-              <p className="text-sm font-medium">{t('form.options')}</p>
-              {errors.options?.message || errors.options?.root?.message ? (
-                <p className="text-sm text-destructive">
-                  {errors.options.message ?? errors.options.root?.message}
-                </p>
-              ) : null}
-              {fields.map((field, index) => (
-                <div key={field.id} className="flex flex-col gap-2 sm:flex-row">
-                  <Input
-                    placeholder={t('form.optionLabel')}
-                    aria-label={t('form.optionLabel')}
-                    {...register(`options.${index}.label`)}
-                  />
-                  <Input
-                    placeholder={t('form.optionValue')}
-                    aria-label={t('form.optionValue')}
-                    {...register(`options.${index}.value`)}
-                  />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={fields.length <= 2}
-                    onClick={() => remove(index)}
-                  >
-                    {t('form.removeOption')}
-                  </Button>
-                </div>
-              ))}
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={fields.length >= 50}
-                onClick={() => append(EMPTY_OPTION)}
-              >
-                {t('form.addOption')}
-              </Button>
-            </div>
+            <AttributeOptionsFields
+              fields={fields}
+              register={register}
+              append={append}
+              remove={remove}
+              errorMessage={
+                errors.options?.message ?? errors.options?.root?.message
+              }
+            />
           ) : null}
           <DialogFooter>
             <Button
