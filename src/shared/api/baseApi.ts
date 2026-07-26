@@ -102,7 +102,7 @@ export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithReauth,
   endpoints: () => ({}),
-  tagTypes: ['User', 'AdminUser'],
+  tagTypes: ['User', 'AdminUser', 'Attribute', 'AttributeCategory'],
 });
 
 export const healthApi = baseApi.injectEndpoints({

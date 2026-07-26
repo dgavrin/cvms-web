@@ -1,12 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
-import { User } from '@entities/user';
-
-export interface UseUserSelectionResult {
+export interface UseSelectionResult<T extends { id: string }> {
   selectedIds: Set<string>;
-  selectedUsers: User[];
+  selectedItems: T[];
   allVisibleSelected: boolean;
   someVisibleSelected: boolean;
   toggleOne: (id: string, checked: boolean) => void;
@@ -14,10 +12,12 @@ export interface UseUserSelectionResult {
   clear: () => void;
 }
 
-export function useUserSelection(users: User[]): UseUserSelectionResult {
+export function useSelection<T extends { id: string }>(
+  items: T[],
+): UseSelectionResult<T> {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-  const visibleIds = users.map((user) => user.id);
-  const selectedUsers = users.filter((user) => selectedIds.has(user.id));
+  const visibleIds = items.map((item) => item.id);
+  const selectedItems = items.filter((item) => selectedIds.has(item.id));
   const allVisibleSelected =
     visibleIds.length > 0 && visibleIds.every((id) => selectedIds.has(id));
   const someVisibleSelected =
@@ -44,11 +44,11 @@ export function useUserSelection(users: User[]): UseUserSelectionResult {
     });
   };
 
-  const clear = () => setSelectedIds(new Set());
+  const clear = useCallback(() => setSelectedIds(new Set()), []);
 
   return {
     selectedIds,
-    selectedUsers,
+    selectedItems,
     allVisibleSelected,
     someVisibleSelected,
     toggleOne,

@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 import { User } from '@entities/user';
+import { UseSelectionResult } from '@shared/hooks/useSelection';
 import { Checkbox } from '@shared/ui/shadcn/checkbox';
 import {
   Table,
@@ -11,10 +12,8 @@ import {
   TableRow,
 } from '@shared/ui/shadcn/table';
 
-import { UseUserSelectionResult } from '../lib/useUserSelection';
-
 interface AdminUsersTableProps {
-  selection: UseUserSelectionResult;
+  selection: UseSelectionResult<User>;
   users: User[];
 }
 

@@ -44,10 +44,10 @@
       "cancelled": "Вход был отменён.",
       "timeout": "Время ожидания входа истекло. Попробуйте ещё раз."
     },
-    "adminGuard": {
+    "roleGuard": {
       "checking": "Проверяем разрешения…",
       "forbiddenTitle": "Доступ запрещён",
-      "forbiddenDescription": "Эта страница доступна только администраторам.",
+      "forbiddenDescription": "У вас нет доступа к этой странице.",
       "goHome": "На главную"
     }
   },
@@ -70,7 +70,8 @@
       "home": "Главная",
       "profile": "Профиль",
       "login": "Войти",
-      "users": "Пользователи"
+      "users": "Пользователи",
+      "attributes": "Атрибуты"
     },
     "session": {
       "loading": "Загрузка сессии…",
@@ -131,5 +132,100 @@
       "cancel": "Отмена",
       "confirmDeleteAction": "Удалить"
     }
+  },
+  "attributeLibraryPage": {
+    "title": "Библиотека атрибутов",
+    "description": "Управление переиспользуемыми атрибутами для позиций и CV.",
+    "loading": "Загружаем атрибуты…",
+    "error": "Не удалось загрузить атрибуты.",
+    "empty": "Атрибуты не найдены.",
+    "loaded": "Показываем {loaded} из {total}",
+    "loadMore": "Загрузить ещё",
+    "loadingMore": "Загружаем…",
+    "selected": "{count} выбрано",
+    "selectAll": "Выбрать все загруженные атрибуты",
+    "selectRow": "Выбрать {name}",
+    "filters": {
+      "prefix": "Поиск по имени",
+      "prefixPlaceholder": "Начните вводить…",
+      "category": "Категория",
+      "allCategories": "Все категории",
+      "recentlyUsed": "Недавно использованные"
+    },
+    "columns": {
+      "name": "Имя",
+      "type": "Тип",
+      "category": "Категория",
+      "system": "Системный"
+    },
+    "types": {
+      "STRING": "Строка",
+      "TEXT": "Текст",
+      "IMAGE": "Изображение",
+      "NUMERIC": "Число",
+      "DATE": "Дата",
+      "PERIOD": "Период",
+      "BOOLEAN": "Да/нет",
+      "SELECT": "Список"
+    },
+    "system": {
+      "yes": "Да",
+      "no": "Нет"
+    },
+    "toolbar": {
+      "label": "Действия над атрибутами",
+      "placeholder": "Выберите атрибуты для действий",
+      "create": "Создать",
+      "edit": "Изменить",
+      "delete": "Удалить",
+      "systemEditForbidden": "Системные атрибуты может менять только администратор",
+      "confirmDeleteTitle": "Удалить атрибуты?",
+      "confirmDelete": "Удалить {count} атрибут(ов)? Это нельзя отменить.",
+      "confirmDeleteAction": "Удалить",
+      "cancel": "Отмена",
+      "successDelete": "Атрибут(ы) удалены.",
+      "partialError": "Часть удалений не выполнилась. Обновите список и попробуйте снова.",
+      "systemDeleteForbidden": "Системные атрибуты нельзя удалить. Снимите их с выбора."
+    },
+    "form": {
+      "createTitle": "Создать атрибут",
+      "name": "Имя",
+      "type": "Тип",
+      "category": "Категория",
+      "categoryPlaceholder": "Выберите категорию",
+      "options": "Варианты",
+      "optionLabel": "Подпись",
+      "optionValue": "Значение",
+      "addOption": "Добавить вариант",
+      "removeOption": "Удалить",
+      "cancel": "Отмена",
+      "submitCreate": "Создать",
+      "saving": "Сохраняем…",
+      "successCreate": "Атрибут создан.",
+      "editTitle": "Изменить атрибут",
+      "submitUpdate": "Сохранить",
+      "successUpdate": "Атрибут обновлён.",
+      "typeImmutable": "Тип нельзя изменить после создания.",
+      "conflictHint": "Атрибут изменили в другом месте. Загрузите актуальную версию, проверьте форму и сохраните снова.",
+      "reload": "Загрузить актуальное",
+      "reloaded": "Актуальная версия загружена.",
+      "errors": {
+        "categoryRequired": "Выберите категорию",
+        "selectMinOptions": "Для SELECT нужно минимум {min} варианта",
+        "selectUniqueValues": "Значения вариантов должны быть уникальны",
+        "optionsOnlyForSelect": "Варианты допустимы только для SELECT",
+        "duplicateName": "Атрибут с таким именем уже существует",
+        "createFailed": "Не удалось создать атрибут",
+        "versionConflict": "Конфликт версий. Загрузите данные и повторите.",
+        "forbiddenUpdate": "Системный атрибут может менять только администратор.",
+        "updateFailed": "Не удалось обновить атрибут"
+      }
+    }
+  },
+  "validation": {
+    "required": "Обязательное поле",
+    "tooSmall": "Слишком короткое значение",
+    "tooBig": "Слишком длинное значение",
+    "invalid": "Некорректное значение"
   }
 }
