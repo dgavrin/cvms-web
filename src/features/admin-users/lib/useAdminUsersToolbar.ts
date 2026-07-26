@@ -5,14 +5,13 @@ import { toast } from 'sonner';
 
 import { User, UserRole } from '@entities/user';
 import { useGetMeQuery } from '@features/auth';
+import { RunForItemsResult, runForItems } from '@shared/lib/runForItems';
 
 import {
   useDeleteUserMutation,
   useUpdateUserRoleMutation,
   useUpdateUserStatusMutation,
 } from '../api/adminUsersApi';
-
-import { RunForUsersResult, runForUsers } from './runForUsers';
 
 export interface UseAdminUsersToolbarResult {
   count: number;
@@ -44,7 +43,7 @@ export function useAdminUsersToolbar(
     statusState.isLoading || roleState.isLoading || deleteState.isLoading;
 
   const finish = (
-    result: RunForUsersResult,
+    result: RunForItemsResult,
     successKey: Parameters<typeof t>[0],
   ) => {
     if (result.success > 0) toast.success(t(successKey));
@@ -59,7 +58,7 @@ export function useAdminUsersToolbar(
     }
 
     const targets = selectedUsers.filter((user) => user.status === 'ACTIVE');
-    const result = await runForUsers(targets, (user) =>
+    const result = await runForItems(targets, (user) =>
       updateUserStatus({ id: user.id, status: 'BLOCKED' }).unwrap(),
     );
 
@@ -68,7 +67,7 @@ export function useAdminUsersToolbar(
 
   const handleUnblock = async () => {
     const targets = selectedUsers.filter((user) => user.status === 'BLOCKED');
-    const result = await runForUsers(targets, (user) =>
+    const result = await runForItems(targets, (user) =>
       updateUserStatus({ id: user.id, status: 'ACTIVE' }).unwrap(),
     );
 
@@ -76,7 +75,7 @@ export function useAdminUsersToolbar(
   };
 
   const handleChangeRole = async (role: UserRole) => {
-    const result = await runForUsers(
+    const result = await runForItems(
       selectedUsers.filter((user) => user.role !== role),
       (user) => updateUserRole({ id: user.id, role }).unwrap(),
     );
@@ -94,7 +93,7 @@ export function useAdminUsersToolbar(
       return;
     }
 
-    const result = await runForUsers(selectedUsers, (user) =>
+    const result = await runForItems(selectedUsers, (user) =>
       deleteUser({ id: user.id }).unwrap(),
     );
 

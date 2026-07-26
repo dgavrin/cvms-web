@@ -3,11 +3,11 @@
 import { useTranslations } from 'next-intl';
 
 import { User } from '@entities/user';
+import { useSelection } from '@shared/hooks/useSelection';
 import { flatInfiniteResults } from '@shared/lib/flatInfiniteResults';
 import { Button } from '@shared/ui/shadcn/button';
 
 import { useListUsersInfiniteQuery } from '../api/adminUsersApi';
-import { useUserSelection } from '../lib/useUserSelection';
 
 import { AdminUsersTable } from './AdminUsersTable';
 import { AdminUsersToolbar } from './AdminUsersToolbar';
@@ -25,7 +25,7 @@ export function AdminUsersList() {
 
   const users = flatInfiniteResults<User>(data);
   const total = data?.pages[0]?.total ?? 0;
-  const selection = useUserSelection(users);
+  const selection = useSelection(users);
 
   if (isLoading) {
     return <p className="text-muted-foreground">{t('loading')}</p>;
@@ -42,7 +42,7 @@ export function AdminUsersList() {
   return (
     <div className="space-y-4">
       <AdminUsersToolbar
-        selectedUsers={selection.selectedUsers}
+        selectedUsers={selection.selectedItems}
         onActionDone={selection.clear}
       />
       <p className="px-3 text-sm text-muted-foreground">

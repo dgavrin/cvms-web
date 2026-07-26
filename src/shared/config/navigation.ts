@@ -8,7 +8,7 @@ export type NavVisibility =
 
 export type NavItem = {
   href: string;
-  labelKey: 'home' | 'profile' | 'login' | 'users';
+  labelKey: 'home' | 'profile' | 'login' | 'users' | 'attributes';
   visibility: NavVisibility;
 };
 
@@ -20,5 +20,10 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/users',
     labelKey: 'users',
     visibility: { type: 'roles', roles: ['ADMIN'] },
+  },
+  {
+    href: '/attributes',
+    labelKey: 'attributes',
+    visibility: { type: 'roles', roles: ['ADMIN', 'RECRUITER'] },
   },
 ];

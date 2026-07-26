@@ -44,10 +44,10 @@
       "cancelled": "Sign in was cancelled.",
       "timeout": "Sign in timed out. Please try again."
     },
-    "adminGuard": {
+    "roleGuard": {
       "checking": "Checking permissions…",
       "forbiddenTitle": "Access denied",
-      "forbiddenDescription": "This page is available only to administrators.",
+      "forbiddenDescription": "You do not have permission to view this page.",
       "goHome": "Go to home"
     }
   },
@@ -70,7 +70,8 @@
       "home": "Home",
       "profile": "Profile",
       "login": "Sign in",
-      "users": "Users"
+      "users": "Users",
+      "attributes": "Attributes"
     },
     "session": {
       "loading": "Loading session…",
@@ -131,5 +132,100 @@
       "cancel": "Cancel",
       "confirmDeleteAction": "Delete"
     }
+  },
+  "attributeLibraryPage": {
+    "title": "Attribute Library",
+    "description": "Manage reusable attributes for positions and CVs.",
+    "loading": "Loading attributes…",
+    "error": "Could not load attributes.",
+    "empty": "No attributes found.",
+    "loaded": "Showing {loaded} of {total}",
+    "loadMore": "Load more",
+    "loadingMore": "Loading more…",
+    "selected": "{count} selected",
+    "selectAll": "Select all loaded attributes",
+    "selectRow": "Select {name}",
+    "filters": {
+      "prefix": "Search by name",
+      "prefixPlaceholder": "Start typing…",
+      "category": "Category",
+      "allCategories": "All categories",
+      "recentlyUsed": "Recently used"
+    },
+    "columns": {
+      "name": "Name",
+      "type": "Type",
+      "category": "Category",
+      "system": "System"
+    },
+    "types": {
+      "STRING": "String",
+      "TEXT": "Text",
+      "IMAGE": "Image",
+      "NUMERIC": "Numeric",
+      "DATE": "Date",
+      "PERIOD": "Period",
+      "BOOLEAN": "Boolean",
+      "SELECT": "Select"
+    },
+    "system": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "toolbar": {
+      "label": "Attribute actions",
+      "placeholder": "Select attributes to enable actions",
+      "create": "Create",
+      "edit": "Edit",
+      "delete": "Delete",
+      "systemEditForbidden": "Only an administrator can edit system attributes",
+      "confirmDeleteTitle": "Delete attributes?",
+      "confirmDelete": "Delete {count} attribute(s)? This cannot be undone.",
+      "confirmDeleteAction": "Delete",
+      "cancel": "Cancel",
+      "successDelete": "Attribute(s) deleted.",
+      "partialError": "Some deletes failed. Refresh and try again.",
+      "systemDeleteForbidden": "System attributes cannot be deleted. Deselect them to continue."
+    },
+    "form": {
+      "createTitle": "Create attribute",
+      "name": "Name",
+      "type": "Type",
+      "category": "Category",
+      "categoryPlaceholder": "Select category",
+      "options": "Options",
+      "optionLabel": "Label",
+      "optionValue": "Value",
+      "addOption": "Add option",
+      "removeOption": "Remove",
+      "cancel": "Cancel",
+      "submitCreate": "Create",
+      "saving": "Saving…",
+      "successCreate": "Attribute created.",
+      "editTitle": "Edit attribute",
+      "submitUpdate": "Save",
+      "successUpdate": "Attribute updated.",
+      "typeImmutable": "Type cannot be changed after creation.",
+      "conflictHint": "This attribute was changed elsewhere. Reload the latest version, review the form, then save again.",
+      "reload": "Reload latest",
+      "reloaded": "Latest version loaded.",
+      "errors": {
+        "categoryRequired": "Select a category",
+        "selectMinOptions": "SELECT needs at least {min} options",
+        "selectUniqueValues": "Option values must be unique",
+        "optionsOnlyForSelect": "Options are only allowed for SELECT",
+        "duplicateName": "An attribute with this name already exists",
+        "createFailed": "Could not create attribute",
+        "versionConflict": "Version conflict. Reload and try again.",
+        "forbiddenUpdate": "You cannot edit this system attribute.",
+        "updateFailed": "Could not update attribute"
+      }
+    }
+  },
+  "validation": {
+    "required": "This field is required",
+    "tooSmall": "Value is too short",
+    "tooBig": "Value is too long",
+    "invalid": "Invalid value"
   }
 }

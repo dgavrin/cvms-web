@@ -15,13 +15,8 @@ export const adminUsersApi = baseApi.injectEndpoints({
     listUsers: build.infiniteQuery<PaginatedUsers, ListUsersParams, number>({
       infiniteQueryOptions: {
         initialPageParam: 1,
-        getNextPageParam: (lastPage) => {
-          if (lastPage.totalPages === lastPage.page) {
-            return undefined;
-          }
-
-          return lastPage.page + 1;
-        },
+        getNextPageParam: (lastPage) =>
+          lastPage.page >= lastPage.totalPages ? undefined : lastPage.page + 1,
       },
       query: ({ queryArg, pageParam }) => ({
         url: BASE_URL,
@@ -40,9 +35,9 @@ export const adminUsersApi = baseApi.injectEndpoints({
                   id: user.id,
                 })),
               ),
-              { type: 'AdminUser' as const, id: 'LIST' },
+              { type: 'AdminUser', id: 'LIST' },
             ]
-          : [{ type: 'AdminUser' as const, id: 'LIST' }],
+          : [{ type: 'AdminUser', id: 'LIST' }],
     }),
     updateUserStatus: build.mutation<void, UpdateUserStatusParams>({
       query: ({ id, status }) => ({
@@ -51,8 +46,8 @@ export const adminUsersApi = baseApi.injectEndpoints({
         body: { status },
       }),
       invalidatesTags: (_result, _error, { id }) => [
-        { type: 'AdminUser' as const, id },
-        { type: 'AdminUser' as const, id: 'LIST' },
+        { type: 'AdminUser', id },
+        { type: 'AdminUser', id: 'LIST' },
       ],
     }),
     updateUserRole: build.mutation<void, UpdateUserRoleParams>({
@@ -62,8 +57,8 @@ export const adminUsersApi = baseApi.injectEndpoints({
         body: { role },
       }),
       invalidatesTags: (_result, _error, { id }) => [
-        { type: 'AdminUser' as const, id },
-        { type: 'AdminUser' as const, id: 'LIST' },
+        { type: 'AdminUser', id },
+        { type: 'AdminUser', id: 'LIST' },
       ],
     }),
     deleteUser: build.mutation<void, DeleteUserParams>({
@@ -72,8 +67,8 @@ export const adminUsersApi = baseApi.injectEndpoints({
         method: 'DELETE',
       }),
       invalidatesTags: (_result, _error, { id }) => [
-        { type: 'AdminUser' as const, id },
-        { type: 'AdminUser' as const, id: 'LIST' },
+        { type: 'AdminUser', id },
+        { type: 'AdminUser', id: 'LIST' },
       ],
     }),
   }),
