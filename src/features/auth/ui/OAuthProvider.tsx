@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { OAuthProvider as OAuthProviderType } from '@entities/OAuthProvider';
+import { useRouter } from '@shared/config/i18n';
 import { applyTokenPair, useAppDispatch } from '@shared/store';
 import { Button } from '@shared/ui/shadcn/button';
 
@@ -15,11 +16,13 @@ const OAUTH_TOAST_ID = 'oauth-login';
 
 interface OAuthProviderProps {
   provider: OAuthProviderType;
+  role?: 'CANDIDATE' | 'RECRUITER';
 }
 
-export function OAuthProvider({ provider }: OAuthProviderProps) {
+export function OAuthProvider({ provider, role }: OAuthProviderProps) {
   const t = useTranslations('auth.oauth');
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const label = t('loginWith', {
     provider: provider.charAt(0).toUpperCase() + provider.slice(1),
@@ -27,10 +30,21 @@ export function OAuthProvider({ provider }: OAuthProviderProps) {
 
   const handleClick = async () => {
     setIsPending(true);
-    toast.loading(t('checking'), { id: OAUTH_TOAST_ID });
-    const result = await startOAuthPopup(provider);
+    toast.loading(t('checking'), { id: OAUTH_TOAST_ID, action: undefined });
+    const result = await startOAuthPopup(provider, { role });
     if (!result.ok) {
-      toast.error(t(result.reason), { id: OAUTH_TOAST_ID });
+      if (result.reason === 'ROLE_REQUIRED') {
+        toast.error(t('ROLE_REQUIRED'), {
+          id: OAUTH_TOAST_ID,
+          action: {
+            onClick: () => router.push('/register'),
+            label: t('goToRegister'),
+          },
+        });
+      } else {
+        toast.error(t(result.reason), { id: OAUTH_TOAST_ID });
+      }
+
       setIsPending(false);
       return;
     }
@@ -49,7 +63,7 @@ export function OAuthProvider({ provider }: OAuthProviderProps) {
       variant="outline"
       className="w-full"
       disabled={isPending}
-      onClick={() => void handleClick()}
+      onClick={handleClick}
     >
       {label}
     </Button>
