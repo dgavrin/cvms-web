@@ -22,7 +22,15 @@ export interface ListUsersParams {
 }
 
 export type UpdateUserStatusParams = Pick<User, 'id' | 'status'>;
-
 export type UpdateUserRoleParams = Pick<User, 'id' | 'role'>;
-
 export type DeleteUserParams = Pick<User, 'id'>;
+export interface RegisterParams {
+  email: string;
+  password: string;
+  role: 'CANDIDATE' | 'RECRUITER';
+}
+
+export interface LoginParams {
+  email: string;
+  password: string;
+}

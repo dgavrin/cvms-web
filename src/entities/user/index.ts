@@ -8,4 +8,6 @@ export type {
   UpdateUserStatusParams,
   UpdateUserRoleParams,
   DeleteUserParams,
+  RegisterParams,
+  LoginParams,
 } from './model/types';

@@ -17,7 +17,16 @@
   },
   "loginPage": {
     "title": "Login to your account",
-    "description": "Continue with a social account to manage your profile and CVs."
+    "description": "Sign in with email or a social account.",
+    "noAccount": "No account yet?",
+    "signUp": "Create one now",
+    "orContinueWith": "Or continue with"
+  },
+  "registerPage": {
+    "title": "Create an account",
+    "description": "Register with email to manage your profile and CVs.",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in"
   },
   "profilePage": {
     "title": "Profile",
@@ -42,13 +51,51 @@
       "success": "You have signed in successfully.",
       "blocked": "Popup was blocked. Allow popups for this site and try again.",
       "cancelled": "Sign in was cancelled.",
-      "timeout": "Sign in timed out. Please try again."
+      "timeout": "Sign in timed out. Please try again.",
+      "ROLE_REQUIRED": "No account for this social login yet. Register first and choose Candidate or Recruiter.",
+      "ROLE_NOT_ALLOWED_ON_LOGIN": "Role can only be chosen when creating an account. Sign in without selecting a role, or register instead.",
+      "USER_BLOCKED": "This account is blocked.",
+      "EMAIL_REQUIRED": "Your social account has no public email. Add an email in the provider settings or register with email.",
+      "INVALID_ROLE": "Invalid role for registration.",
+      "INVALID_STATE": "Sign-in session expired. Please try again.",
+      "OAUTH_FAILED": "Social sign-in failed. Please try again.",
+      "goToRegister": "Go to register"
     },
     "roleGuard": {
       "checking": "Checking permissions…",
       "forbiddenTitle": "Access denied",
       "forbiddenDescription": "You do not have permission to view this page.",
       "goHome": "Go to home"
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "Register with email or continue with a social account.",
+      "email": "Email",
+      "password": "Password",
+      "role": "I am a",
+      "submit": "Create account",
+      "submitting": "Creating…",
+      "success": "Account created.",
+      "orContinueWith": "Or continue with",
+      "roles": {
+        "CANDIDATE": "Candidate",
+        "RECRUITER": "Recruiter"
+      },
+      "errors": {
+        "emailTaken": "An account with this email already exists",
+        "failed": "Could not create account"
+      }
+    },
+    "login": {
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "success": "You have signed in successfully.",
+      "errors": {
+        "invalidCredentials": "Invalid email or password",
+        "failed": "Could not sign in"
+      }
     }
   },
   "header": {

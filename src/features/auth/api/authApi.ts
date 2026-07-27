@@ -1,5 +1,6 @@
-import { User } from '@entities/user';
+import { LoginParams, RegisterParams, User } from '@entities/user';
 import { baseApi } from '@shared/api';
+import { TokenPair } from '@shared/store';
 
 const BASE_URL = '/auth';
 
@@ -19,7 +20,34 @@ export const authApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['User'],
     }),
+    register: build.mutation<TokenPair, RegisterParams>({
+      query: (body) => ({
+        url: `${BASE_URL}/register`,
+        method: 'POST',
+        body: {
+          ...body,
+          email: body.email.trim().toLowerCase(),
+        },
+      }),
+      invalidatesTags: ['User'],
+    }),
+    login: build.mutation<TokenPair, LoginParams>({
+      query: (body) => ({
+        url: `${BASE_URL}/login`,
+        method: 'POST',
+        body: {
+          ...body,
+          email: body.email.trim().toLowerCase(),
+        },
+      }),
+      invalidatesTags: ['User'],
+    }),
   }),
 });
 
-export const { useGetMeQuery, useLogoutMutation } = authApi;
+export const {
+  useGetMeQuery,
+  useLogoutMutation,
+  useRegisterMutation,
+  useLoginMutation,
+} = authApi;

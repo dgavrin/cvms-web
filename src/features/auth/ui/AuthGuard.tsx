@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 
 import { useRouter } from '@shared/config/i18n';
+import { isUnauthorizedError } from '@shared/lib/isUnauthorizedError';
 import {
   applyTokenPair,
   clearAuthTokens,
@@ -39,11 +40,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
     { skip: status !== 'authenticated' },
   );
 
-  const unauthorized =
-    typeof error === 'object' &&
-    error !== null &&
-    'status' in error &&
-    error.status === 401;
+  const unauthorized = isUnauthorizedError(error);
   const shouldRedirect = unauthorized || status === 'anonymous';
 
   const handleRetrySession = async () => {
